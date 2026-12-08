@@ -8,10 +8,19 @@ Aplicação de linha de comando desenvolvida em Java para cálculo de parâmetro
 
 ## Execução via Docker Hub
 
-Para baixar e executar a imagem pública diretamente pelo terminal (necessário o uso das flags `-it` para interação via teclado):
+Para baixar e executar a imagem pública, informe o endereço IPv4 e a máscara como argumentos.
 
+Máscara em notação de prefixo:
 
-docker run -it --rm kamile02/calculadora-ipv4:latest (endereço /prefixo)
+```bash
+docker run --rm kamile02/calculadora-ipv4:latest 172.16.45.200 /20
+```
+
+Máscara em notação decimal pontuada:
+
+```bash
+docker run --rm kamile02/calculadora-ipv4:latest 172.16.45.200 255.255.240.0
+```
 
 ## Casos de teste
 
@@ -25,5 +34,3 @@ A aplicação deve produzir os resultados abaixo, que podem ser utilizados para 
 | `172.31.5.9` | `255.255.254.0` | `/23` | `172.31.4.0` | `172.31.5.255` | 510 | `172.31.4.1` a `172.31.5.254` |
 | `192.168.100.5` | `255.255.255.254` | `/31` | não há | não há | 2 | `192.168.100.4` a `192.168.100.5` |
 | `8.8.8.8` | `255.255.255.255` | `/32` | não há | não há | 1 | `8.8.8.8` |
-
-```bash
